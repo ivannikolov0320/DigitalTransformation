@@ -6,35 +6,34 @@ public class AddApp {
 
     public static void main(String[] args) {
 
-        // Създава Scanner за въвеждане на данни от клавиатурата
+        // Declare and initialize the variables
+        int firstNumber = 0;
+        int secondNumber = 0;
+        int result = 0;
+
+        // Create a Scanner object
         Scanner scanner = new Scanner(System.in);
 
-        // Въвеждане на първото цяло число
+        // Read the first integer
         System.out.print("Enter the first integer: ");
-        int firstNumber = scanner.nextInt();
+        firstNumber = scanner.nextInt();
 
-        // Въвеждане на второто цяло число
+        // Read the second integer
         System.out.print("Enter the second integer: ");
-        int secondNumber = scanner.nextInt();
+        secondNumber = scanner.nextInt();
 
-        // Извиква метода add() и записва върнатия резултат
-        int result = add(firstNumber, secondNumber);
+        // Call the add method and store the returned value
+        result = add(firstNumber, secondNumber);
 
-        // Извежда сбора на двете числа
+        // Display the result
         System.out.println("The sum is: " + result);
 
-        // Затваря Scanner обекта
+        // Close the Scanner
         scanner.close();
     }
 
-    // Метод, който приема две цели числа
-    // и връща техния сбор
+    // Method that receives two integers and returns their sum
     public static int add(int a, int b) {
-
-        // Изчислява сбора
-        int sum = a + b;
-
-        // Връща резултата към main метода
-        return sum;
+        return a + b;
     }
 }
