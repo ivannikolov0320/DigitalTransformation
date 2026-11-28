@@ -1,4 +1,4 @@
-package gr.aueb.dt.ch5;
+package gr.aueb.dt.ch6;
 
 public class TraverseApp {
 
