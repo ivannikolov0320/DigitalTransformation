@@ -9,5 +9,19 @@ public class Arithmetic1App {
         int num2 = scanner.nextInt();
         int result = 0;
 
+        try {
+            System.out.println("Please enter the two integers: ");
+
+            num1 = scanner.nextInt();
+            num2 = scanner.nextInt();
+            result = num1 / num2;
+
+
+            System.out.println("Result: " + result);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Division by zero is not allowed");
+        }
+
     }
 }
