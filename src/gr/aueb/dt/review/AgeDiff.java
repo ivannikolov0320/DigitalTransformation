@@ -1,56 +1,39 @@
 package gr.aueb.dt.review;
 
-import java.util.Scanner;
-
+/**
+ * Assume an array of integers that contains the ages of a group of people and assume 'age' is the age of a specific person.
+ * Write a method that calculates and returns the difference between the age of a specific person and the maximum
+ * age in the array.
+ */
 public class AgeDiff {
 
     public static void main(String[] args) {
 
-        // Declare and initialize the variables
-        int[] ages = {25, 30, 45, 20, 60, 35};
-        int age = 0;
-        int difference = 0;
+        int[] ages = {25, 30, 35, 40};
+        int age = 28;
 
-        // Create a Scanner object
-        Scanner scanner = new Scanner(System.in);
+        int diff = getAgeDiff(ages, age);
 
-        // Read the age of a specific person
-        System.out.print("Enter the person's age: ");
-        age = scanner.nextInt();
-
-        // Call the method and store the result
-        difference = getAgeDiff(ages, age);
-
-        // Display the result
-        System.out.println("Age difference: " + difference);
-
-        // Close the Scanner
-        scanner.close();
+        System.out.println("The age difference is: " + diff);
     }
 
     /**
-     * Calculates the difference between the maximum age
-     * in the array and the age of a specific person.
+     * Calculates the difference between the maximum age in the array and the specified age.
      *
-     * @param ages the array containing the ages
-     * @param age the age of a specific person
-     * @return the difference between the maximum age and the person's age
+     * @param ages  the array of ages.
+     * @param age   the age of the specific person.
+     * @return      the difference between the maximum age and the specified age, or 0 if the array is null or empty.
      */
     public static int getAgeDiff(int[] ages, int age) {
+        if (ages == null || ages.length == 0) return 0;
 
-        // Initialize the maximum age with the first element
         int maxAge = ages[0];
-
-        // Traverse the array to find the maximum age
-        for (int i = 1; i < ages.length; i++) {
-
-            // Check if the current age is greater than the maximum
-            if (ages[i] > maxAge) {
-                maxAge = ages[i];
+        for (int a: ages) {
+            if (a > maxAge) {
+                maxAge = a;
             }
         }
 
-        // Return the difference
         return maxAge - age;
     }
 }
